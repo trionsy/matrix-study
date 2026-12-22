@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
 <title>矩阵论 · 零基础复习手册</title>
+<link rel="icon" href="data:,">
 <style>:root{--ink:#171d33;--muted:#545d74;--faint:#666e81;--bg:#f7f8fc;--paper:#fff;--line:#e0e5ef;--blue:#244bd5;--blue-dark:#203ba8;--soft:#eef2ff;--mint:#aff0da;--green:#0d6550;--warn:#8a4b14;--round:18px;--text:system-ui,"Microsoft YaHei UI","PingFang SC","Noto Sans CJK SC",sans-serif}
 html:not(.app-ready) .requires-app{display:none!important}
 html:not(.app-ready) .shell{display:block;max-width:880px}
@@ -471,7 +472,7 @@ function bankCardHtml(c, focused=false){
     <button type="button" class="bk-mark-btn ${isF?"active-f":""}" data-bk-mark="fav" data-id="${esc(c.id)}" aria-pressed="${isF}">${isF?"★ 已收藏":"☆ 收藏"}</button>
    </div>
   </div>
-  <${focused?"h1":"h3"} class="bk-card-title">${focused?esc(c.title):`<a href="#${esc(c.id)}">${esc(c.title)}</a>`}</${focused?"h1":"h3"}>
+  <${focused?"h1":"h3"} class="bk-card-title">${focused?math(c.title):`<a href="#${esc(c.id)}">${math(c.title)}</a>`}</${focused?"h1":"h3"}>
   <div class="bk-prompt"><span class="bk-sec-label">完整题目</span><div class="bk-math-block">${bankMath(c.prompt)}</div></div>
   <div class="bk-actions">
    <button type="button" class="button subtle" data-bk-toggle="hint" data-id="${esc(c.id)}">${open.hint?"收起审题与思路":"💡 审题与思路"}</button>
@@ -609,8 +610,8 @@ function bankCardPage(id, legacyOrigKey=""){
   </div>
   ${bankCardHtml(c,true)}
   <div class="bk-focus-nav bk-focus-nav-bottom">
-   ${prev?`<a class="button subtle" href="#${esc(prev.id)}">← ${esc(prev.title)}</a>`:`<span></span>`}
-   ${next?`<a class="button subtle" href="#${esc(next.id)}">${esc(next.title)} →</a>`:`<a class="button" href="#bank-${esc(cat.id)}">返回本类目录</a>`}
+   ${prev?`<a class="button subtle" href="#${esc(prev.id)}">← ${math(prev.title)}</a>`:`<span></span>`}
+   ${next?`<a class="button subtle" href="#${esc(next.id)}">${math(next.title)} →</a>`:`<a class="button" href="#bank-${esc(cat.id)}">返回本类目录</a>`}
   </div>
  </div>`;
 }
@@ -809,7 +810,7 @@ function searchRender(){const raw=search.value.normalize("NFKC").trim().toLowerC
  return {l,score:terms.every(t=>title.includes(t)||text.includes(t))?terms.reduce((a,t)=>a+(title.includes(t)?5:1),0):0}}).filter(r=>r.score).sort((a,b)=>b.score-a.score);
  const bankHits=bank.cards.map(c=>{const title=c.title.normalize("NFKC").toLowerCase(), text=[c.pages,c.prompt,c.read,c.idea,c.answer,...c.steps].join(" ").normalize("NFKC").toLowerCase();
  return {c,score:terms.every(t=>title.includes(t)||text.includes(t))?terms.reduce((a,t)=>a+(title.includes(t)?5:1),0):0}}).filter(r=>r.score).sort((a,b)=>b.score-a.score).slice(0,20);
- results.innerHTML=(hits.length||bankHits.length)?`${bankHits.length?`<p class="note">题型题库找到 ${bankHits.length}${bankHits.length===20?"+":""} 题：</p><ul class="row-list">${bankHits.map(({c})=>`<li><a href="#${esc(c.id)}">${esc(c.title)}<small>题型题库 · ${esc(bankCatMap.get(c.cat).short)} · ${esc(c.pages)}</small></a></li>`).join("")}</ul>`:""}${hits.length?`<p class="note">讲义找到 ${hits.length} 节：</p><ul class="row-list">${hits.map(({l})=>`<li><a href="#${l.id}">${esc(l.title)}<small>${clabel(l.c)} · ${esc(l.source)}</small></a></li>`).join("")}</ul>`:""}`:`<p class="note">没有找到「${esc(raw)}」。试试少输一个词，或换成「正定」「Schmidt」「SVD」「伪逆」。</p>`;}
+ results.innerHTML=(hits.length||bankHits.length)?`${bankHits.length?`<p class="note">题型题库找到 ${bankHits.length}${bankHits.length===20?"+":""} 题：</p><ul class="row-list">${bankHits.map(({c})=>`<li><a href="#${esc(c.id)}">${math(c.title)}<small>题型题库 · ${esc(bankCatMap.get(c.cat).short)} · ${esc(c.pages)}</small></a></li>`).join("")}</ul>`:""}${hits.length?`<p class="note">讲义找到 ${hits.length} 节：</p><ul class="row-list">${hits.map(({l})=>`<li><a href="#${l.id}">${esc(l.title)}<small>${clabel(l.c)} · ${esc(l.source)}</small></a></li>`).join("")}</ul>`:""}`:`<p class="note">没有找到「${esc(raw)}」。试试少输一个词，或换成「正定」「Schmidt」「SVD」「伪逆」。</p>`;}
 function openSearch(){if(!dialog.open)dialog.showModal();searchRender();search.focus();search.select()}
 $("#open-search").addEventListener("click",openSearch);
 $("#close-search").addEventListener("click",()=>dialog.close());
