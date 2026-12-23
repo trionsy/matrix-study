@@ -1042,7 +1042,7 @@ function cardHtml(c){
         '<span class="mp-badge diff" title="难度 ' + (c.diff || 1) + ' 星">' + esc(diffLabel(c.diff)) + ' ' + esc(diffStars(c.diff)) + '</span>' +
         '<a class="mp-badge src" href="' + esc(href) + '" title="' + esc(srcTitle) + '">📘 ' + esc(srcLabel) + ' ↗</a>' +
         '<a class="mp-badge cover" href="' + esc(coverHref) + '" title="在逐页课件索引 #coverage 里查看这一页">🗂 课件页</a>' +
-        (c.verified ? '<span class="mp-badge verified">✓ ' + esc(c.verified) + '</span>' : "") +
+        (c.verified ? '<span class="mp-badge verified">✓ ' + math(c.verified) + '</span>' : "") +
         '<span class="mp-head-right">' +
           '<a class="mp-linkbtn" href="index.html#bank" title="回到原题库的完整视图">原题库 ↗</a>' +
           '<a class="mp-linkbtn" href="' + esc(lessonHref) + '" title="打开对应知识点讲解">知识页 ↗</a>' +
@@ -1087,6 +1087,7 @@ function solPanelHtml(c, steps){
   return '<div class="mp-panel mp-panel-sol" data-panel="sol">' +
     '<div class="mp-sol-bar">' +
       '<span class="mp-sol-hint" data-sol-hint>↕ 解析较长：在框内上下滑动，题目固定在上方</span>' +
+      '<button class="mp-sol-close" type="button" data-act="close-sol">收起解析 ▲</button>' +
     '</div>' +
     '<div class="mp-sol-body" tabindex="0" aria-label="解析内容，可在框内滚动">' +
       '<div class="mp-sol-section" data-block="read">' +
