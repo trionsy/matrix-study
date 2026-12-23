@@ -308,6 +308,11 @@ dialog{width:min(620px,calc(100% - 24px));max-height:min(85vh,700px);border:1px 
 .bk-card.sol-scroll>.bk-sol-panel,.bk-card.sol-scroll>.bk-sol-panel>.bk-sol-scroll{overflow:visible!important}
  .bk-mode-row,.bk-sol-progress{display:none}
 }
+
+/* --- 按题型刷例题页入口（work/integration_types/deploy_types.py 注入） --- */
+.topnav a.topnav-ext,.mobile-tools a.topnav-ext{color:#1f3d9e;background:linear-gradient(180deg,#e8efff,#dbe6ff);border:1px solid #b9c9f5}
+.topnav a.topnav-ext:hover,.mobile-tools a.topnav-ext:hover{background:#cddbff;text-decoration:none}
+@media(max-width:830px){.mobile-tools a.topnav-ext{display:inline-block;margin:4px 6px 0 0}}
 </style>
 </head>
 <body>
@@ -427,7 +432,7 @@ const wrongCount=()=>quiz.filter(q=>state.wrong[q.id]).length;
 function nav(view){const current=byId.get(view)?.c.n??(view.startsWith("chapter-")?Number(view.at(-1)):-1);
  const activeFor=id=>id==="bank"?view==="bank"||view.startsWith("pb-")||(view.startsWith("bank-")&&view!=="bank-key"&&view!=="bank-nonkey"):id==="bank-key"?view==="bank-key"||view==="bank-nonkey":id==="practice"?view.startsWith("practice"):id==="lab"?view.startsWith("lab"):view===id;
  const navTools=toolsList.map(([id,label])=>`<a href="#${id}" ${activeFor(id)?'aria-current="page"':""}>${label}</a>`).join("");
- $("#tools").innerHTML=navTools;$("#mobile-tools").innerHTML=navTools;
+ $("#tools").innerHTML=navTools+"<a class=\"topnav-ext\" href=\"types.html\" title=\"按题型刷 PPT 例题\">按题型刷例题</a>";$("#mobile-tools").innerHTML=navTools+"<a class=\"topnav-ext\" href=\"types.html\" title=\"按题型刷 PPT 例题\">按题型刷例题</a>";
  $("#side").innerHTML=`<span class="sidelabel">课程目录</span><a href="#home" ${view==="home"?'aria-current="page"':""}><span class="snum">⌂</span>学习首页</a>${chapters.map(c=>`<a href="#${chap(c)}" ${current===c.n&&!byId.has(view)?'aria-current="page"':""}><span class="snum">${pad(c.n)}</span>${esc(c.title)}</a>${current===c.n?c.lessons.map(l=>`<a class="little" href="#${l.id}" ${view===l.id?'aria-current="page"':""}>${state.done[l.id]?"✓ ":""}${esc(l.title)}</a>`).join(""):""}`).join("")}<div class="side-progress" id="side-progress"></div>`;
  $("#mobile-nav").innerHTML=`<option value="home">学习首页</option><option value="bank">题型题库（主推 · ${bank.cards.length} 题）</option><option value="bank-key">⭐ 重点习题（${keyCardCount()} 题）</option>${chapters.map(c=>`<optgroup label="${esc(clabel(c))}"><option value="${chap(c)}">${esc(c.title)}</option>${c.lessons.map(l=>`<option value="${l.id}">　${esc(l.title)}</option>`).join("")}</optgroup>`).join("")}<option value="practice">刷题</option><option value="formula">公式速查</option><option value="lab">互动实验</option><option value="exam">模拟卷</option><option value="coverage">课件索引</option>`;
  $("#mobile-nav").value=(view==="bank-key"||view==="bank-nonkey")?"bank-key":(view.startsWith("bank")||view.startsWith("pb-"))?"bank":view.startsWith("practice")?"practice":view.startsWith("lab")?"lab":view; progress();
