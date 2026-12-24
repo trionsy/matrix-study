@@ -148,6 +148,11 @@ dialog{width:min(620px,calc(100% - 24px));max-height:min(85vh,700px);border:1px 
 .bk-diff-3{background:#fff6e5;color:#935c00}
 .bk-diff-4,.bk-diff-5{background:#fff0ec;color:#a0341c}
 .bk-source{font-size:.78rem;color:#556389;background:#f4f6fc;padding:3px 8px;border-radius:6px}
+.bk-ppt{display:inline-flex;align-items:center;font-size:.78rem;font-weight:700;color:#0b6870;background:#e8f7f6;border:1px solid #a9dcd8;border-radius:999px;padding:3px 8px;text-decoration:none;white-space:nowrap}
+.bk-ppt:hover{color:#fff;background:#0b6870;border-color:#0b6870;text-decoration:none}
+.bk-ppt-pages{display:inline-flex;align-items:center;flex-wrap:wrap;gap:4px;min-width:0}
+.bk-ppt-page{display:inline-flex;align-items:center;justify-content:center;min-width:29px;padding:2px 5px;border:1px solid #a9dcd8;border-radius:6px;background:#fff;color:#0b6870;font-size:.7rem;font-weight:700;line-height:1.5;text-decoration:none;white-space:nowrap}
+.bk-ppt-page:hover{background:#e8f7f6;text-decoration:none}
 .bk-verified{font-size:.76rem;color:#0e6d50;background:#e6f6f0;border:1px solid #bce4d6;padding:2px 7px;border-radius:999px;font-weight:600}
 .bk-marks{display:flex;flex-wrap:wrap;gap:6px}
 .bk-mark-btn{appearance:none;border:1px solid #cfd8ee;background:#fff;color:#30406a;border-radius:8px;padding:4px 9px;font:inherit;font-size:.8rem;cursor:pointer}
@@ -658,6 +663,33 @@ function bankSearchHay(c){
 
 function diffLabel(d){return d<=2?"基础":d===3?"提高":"综合"}
 function diffStars(d){return "★".repeat(d)+"☆".repeat(5-d)}
+/* 与按题型页共用同一组 slides.html 参数；页码由题卡来源文本完整展开。 */
+function bankPptPages(c){
+ const text=bankText(c&&c.pages), marker=text.match(/第\s*\d+\s*份课件/);
+ if(!marker||!Number.isInteger(c.deck)||c.deck<1||c.deck>7) return [];
+ let rest=text.slice(marker.index+marker[0].length);
+ const pages=new Set();
+ rest.replace(/(\d+)\s*[–—\-~至]\s*(\d+)/g,(_,a,b)=>{
+  const from=Number(a),to=Number(b);
+  if(to>=from&&to-from<=40){for(let p=from;p<=to;p++)pages.add(p)}
+  else{pages.add(from);pages.add(to)}
+  return "";
+ });
+ rest=rest.replace(/\d+\s*[–—\-~至]\s*\d+/g," ");
+ for(const m of rest.matchAll(/\d+/g))pages.add(Number(m[0]));
+ return [...pages].sort((a,b)=>a-b);
+}
+function bankPptHref(c,page){
+ return `slides.html?deck=${encodeURIComponent(c.deck)}&page=${encodeURIComponent(page)}&card=${encodeURIComponent(c.id)}`;
+}
+function bankPptEntryHtml(c){
+ const pages=bankPptPages(c);
+ if(!pages.length)return "";
+ const title=p=>`打开第 ${c.deck} 份课件第 ${p} 页原图（含 PPT 原解答/讲解）`;
+ const link=(p,kind,cls,label)=>`<a class="${cls}" data-bank-ppt-original="${kind}" href="${bankPptHref(c,p)}" target="_blank" rel="noopener" title="${esc(title(p))}">${label}</a>`;
+ return link(pages[0],"primary","bk-ppt","🖼 PPT 原图 ↗")+
+  (pages.length>1?`<span class="bk-ppt-pages" aria-label="本题全部 PPT 原图页">${pages.map(p=>link(p,"page","bk-ppt-page",`P${p}`)).join("")}</span>`:"");
+}
 function bankToast(msg){
  let el=$("#bk-toast");
  if(!el){el=document.createElement("div");el.id="bk-toast";el.className="bk-toast";el.setAttribute("role","status");el.setAttribute("aria-live","polite");document.body.appendChild(el);}
@@ -759,6 +791,7 @@ function bankCardHtml(c, focused=false){
     <span class="bk-cat-badge">${esc(cat.short)}</span>
     <span class="bk-diff bk-diff-${c.diff}" title="难度 ${c.diff} 星">${diffLabel(c.diff)} ${diffStars(c.diff)}</span>
     <span class="bk-source">${esc(c.pages)}</span>
+    ${bankPptEntryHtml(c)}
     ${c.verified?`<span class="bk-verified">✓ ${math(c.verified)}</span>`:""}
    </div>
    <div class="bk-marks">

@@ -385,7 +385,7 @@
             currentCard = getCardInfo(currentCardId);
             if (currentCard) {
                 els.cardTitle.textContent = currentCard.title || '';
-                // Update back link
+                // Published at the site root as slides.html, next to types.html
                 els.backLink.href = `types.html#card-${currentCardId}`;
             } else {
                 console.warn('Card not found:', currentCardId);
