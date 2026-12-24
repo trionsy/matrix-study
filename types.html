@@ -358,6 +358,17 @@ html[data-theme="dark"] .mp-badge.prio-key{background:#3a2f14;border-color:#6a55
   background:var(--surface-subtle);border-color:var(--border-strong);color:var(--ink-secondary);font-weight:600;
 }
 .mp-badge.cover:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+.mp-badge.ppt{
+  background:var(--teal-soft);border-color:var(--teal-border);color:var(--teal);font-weight:700;
+}
+.mp-badge.ppt:hover{background:var(--teal);border-color:var(--teal);color:#fff;text-decoration:none}
+.mp-ppt-pages{display:inline-flex;align-items:center;flex-wrap:wrap;gap:4px;min-width:0}
+.mp-ppt-page{
+  display:inline-flex;align-items:center;justify-content:center;flex:none;min-width:29px;padding:1px 5px;
+  border:1px solid var(--teal-border);border-radius:6px;background:var(--surface);color:var(--teal);
+  font:600 10.5px/1.6 var(--font-mono);white-space:nowrap;
+}
+.mp-ppt-page:hover{background:var(--teal-soft);border-color:var(--teal);text-decoration:none}
 .mp-badge.verified{color:var(--emerald);border-color:var(--emerald-border);background:var(--emerald-soft)}
 .mp-badge.diff-1{color:#2c7a5b}.mp-badge.diff-2{color:#2c7a5b}
 .mp-head-right{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
@@ -430,11 +441,14 @@ html[data-theme="dark"] .mp-badge.prio-key{background:#3a2f14;border-color:#6a55
 .mp-card.sol-open>.mp-card-head,.mp-card.sol-open>.mp-card-actions{flex:none}
 .mp-card.sol-open>.mp-panel.open{min-height:0;flex:1;display:flex;flex-direction:column;padding-bottom:0}
 .mp-sol-bar{
-  flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  flex:none;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:5px 10px;
   padding:0 2px 8px;font-size:11.5px;color:var(--ink-muted);
 }
+.mp-sol-hint{flex:1 1 280px;min-width:0}
+.mp-ppt-sol-link{flex:0 1 auto;color:var(--teal);font-weight:600;line-height:1.55}
+.mp-ppt-sol-link:hover{color:var(--teal)}
 .mp-sol-close{
-  flex:none;border:1px solid var(--border-strong);border-radius:99px;padding:2px 11px;
+  flex:none;margin-left:auto;border:1px solid var(--border-strong);border-radius:99px;padding:2px 11px;
   background:var(--surface);color:var(--ink-secondary);font-size:11.5px;font-weight:600;cursor:pointer;white-space:nowrap;
 }
 .mp-sol-close:hover{border-color:var(--accent);color:var(--accent)}
@@ -1015,6 +1029,21 @@ function prioBadge(c){
 }
 function diffStars(d){ d = Math.max(1, Math.min(5, d || 1)); return "★".repeat(d) + "☆".repeat(5 - d); }
 function diffLabel(d){ return d <= 2 ? "基础" : d === 3 ? "提高" : "综合"; }
+function slideHref(c, page){
+  return "slides.html?deck=" + encodeURIComponent(c.deck) + "&page=" + encodeURIComponent(page) + "&card=" + encodeURIComponent(c.id);
+}
+function slideTitle(c, page){
+  return "打开第 " + c.deck + " 份课件第 " + page + " 页原图（含 PPT 原解答/讲解）";
+}
+function slideEntryHtml(c){
+  var pages = (c.src && Array.isArray(c.src.pages)) ? c.src.pages : [];
+  if(!pages.length) return "";
+  var first = pages[0];
+  return '<a class="mp-badge ppt" data-ppt-original="primary" href="' + esc(slideHref(c, first)) + '" target="_blank" rel="noopener" title="' + esc(slideTitle(c, first)) + '">🖼 PPT 原图 ↗</a>' +
+    (pages.length > 1 ? '<span class="mp-ppt-pages" aria-label="本题全部 PPT 原图页">' + pages.map(function(page){
+      return '<a class="mp-ppt-page" data-ppt-original="page" href="' + esc(slideHref(c, page)) + '" target="_blank" rel="noopener" title="' + esc(slideTitle(c, page)) + '">P' + esc(page) + '</a>';
+    }).join("") + '</span>' : "");
+}
 
 function cardHtml(c){
   var steps = stepList(c);
@@ -1042,6 +1071,7 @@ function cardHtml(c){
         '<span class="mp-badge diff" title="难度 ' + (c.diff || 1) + ' 星">' + esc(diffLabel(c.diff)) + ' ' + esc(diffStars(c.diff)) + '</span>' +
         '<a class="mp-badge src" href="' + esc(href) + '" title="' + esc(srcTitle) + '">📘 ' + esc(srcLabel) + ' ↗</a>' +
         '<a class="mp-badge cover" href="' + esc(coverHref) + '" title="在逐页课件索引 #coverage 里查看这一页">🗂 课件页</a>' +
+        slideEntryHtml(c) +
         (c.verified ? '<span class="mp-badge verified">✓ ' + math(c.verified) + '</span>' : "") +
         '<span class="mp-head-right">' +
           '<a class="mp-linkbtn" href="index.html#bank" title="回到原题库的完整视图">原题库 ↗</a>' +
@@ -1087,6 +1117,7 @@ function solPanelHtml(c, steps){
   return '<div class="mp-panel mp-panel-sol" data-panel="sol">' +
     '<div class="mp-sol-bar">' +
       '<span class="mp-sol-hint" data-sol-hint>↕ 解析较长：在框内上下滑动，题目固定在上方</span>' +
+      '<a class="mp-ppt-sol-link" href="' + esc(slideHref(c, c.src.pages[0])) + '" target="_blank" rel="noopener" title="' + esc(slideTitle(c, c.src.pages[0])) + '">想看老师原来的板书/解答：🖼 打开 PPT 原图</a>' +
       '<button class="mp-sol-close" type="button" data-act="close-sol">收起解析 ▲</button>' +
     '</div>' +
     '<div class="mp-sol-body" tabindex="0" aria-label="解析内容，可在框内滚动">' +

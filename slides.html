@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PPT 阅读器 - 矩阵理论</title>
+    <link rel="stylesheet" href="viewer.css">
+</head>
+<body>
+    <div class="header">
+        <div class="header-left">
+            <a href="#" id="back-link" class="btn btn-primary">← 返回本题</a>
+            <span class="page-info" id="page-info">加载中...</span>
+            <span class="header-title" id="card-title"></span>
+        </div>
+        <div class="header-right">
+            <a href="index.html#coverage" class="btn">课件索引</a>
+            <button class="btn btn-icon" id="theme-toggle" title="切换主题">🌓</button>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="image-container" id="image-container">
+            <div class="loading" id="loading">正在加载图片...</div>
+            <div class="error" id="error" style="display: none;"></div>
+            <div class="slide-image-wrapper" id="image-wrapper" style="display: none;">
+                <img class="slide-image" id="slide-image" alt="PPT 幻灯片">
+            </div>
+            <div class="nav-controls" id="nav-controls" style="display: none;">
+                <button class="nav-btn" id="prev-btn" title="上一页 (←)">◀</button>
+                <div class="page-input-wrapper">
+                    <span>第</span>
+                    <input type="number" class="page-input" id="page-input" min="1" value="1">
+                    <span>页 / 共 <span id="total-pages">0</span> 页</span>
+                </div>
+                <button class="nav-btn" id="next-btn" title="下一页 (→)">▶</button>
+                <button class="btn" id="open-original" title="在新标签中打开原图">🔗 原图</button>
+            </div>
+        </div>
+
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-title">本题关联页码</div>
+            <div class="chips-container" id="chips-container">
+                <!-- Chips will be inserted here -->
+            </div>
+        </aside>
+    </div>
+
+    <script src="viewer.js"></script>
+</body>
+</html>
