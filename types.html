@@ -445,7 +445,7 @@ html[data-theme="dark"] .mp-badge.prio-key{background:#3a2f14;border-color:#6a55
   padding:0 2px 8px;font-size:11.5px;color:var(--ink-muted);
 }
 .mp-sol-hint{flex:1 1 280px;min-width:0}
-.mp-ppt-sol-link{flex:0 1 auto;color:var(--teal);font-weight:600;line-height:1.55}
+.mp-ppt-sol-link{flex:0 0 auto;color:var(--teal);font-weight:600;line-height:1.55;white-space:nowrap}
 .mp-ppt-sol-link:hover{color:var(--teal)}
 .mp-sol-close{
   flex:none;margin-left:auto;border:1px solid var(--border-strong);border-radius:99px;padding:2px 11px;
@@ -1576,6 +1576,8 @@ function init(){
   var firstHash = "";
   try{ firstHash = decodeURIComponent(location.hash.replace(/^#/, "")); }catch(e){}
   if(firstHash && firstHash.indexOf("card-") === 0){
+    var targetCard = CARDS.filter(function(c){ return "card-" + c.id === firstHash; })[0];
+    if(targetCard && CAT_BY[targetCard.cat]){ STATE.type = targetCard.cat; render(); }
     var card = document.getElementById(firstHash);
     if(card){
       var catEl = card.getAttribute("data-cat");
