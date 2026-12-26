@@ -42,6 +42,17 @@ button,select,summary{cursor:pointer} :focus-visible{outline:3px solid #5076ff;o
 .sidelabel,.eyebrow,.micro{font-size:12px;font-weight:750;letter-spacing:.115em;color:var(--muted)}.sidelabel{display:block;padding:3px 10px 9px}.side a{display:flex;gap:9px;align-items:flex-start;line-height:1.5;padding:9px 10px;border-radius:9px;font-size:14px;color:#35405b}.side a:hover{background:#edf0f8;text-decoration:none}.side a[aria-current]{background:#e9eeff;color:#1d3bb1;font-weight:750}.snum{font:650 12px/1.8 ui-monospace,monospace;color:#5266b0;flex:0 0 24px}.side .little{margin:0 0 0 24px;font-size:13px;padding:6px 9px}.side .little:last-of-type{margin-bottom:3px}
 .side-progress{margin:22px 0 0;padding:14px;border:1px solid var(--line);background:var(--paper);border-radius:13px;font-size:13px}.side-progress div:first-child{display:flex;justify-content:space-between;gap:8px}.side-progress small{display:block;margin-top:7px;color:var(--muted)}progress{height:7px;width:100%;display:block;margin-top:8px;accent-color:var(--blue)}
 .mobile{display:none} main{min-width:0;max-width:1080px;outline:none}
+/* 左侧目录收起/展开：收起后侧栏只留一条窄栏（仅剩 ⟩ 按钮），主内容列占满宽度。
+   <=830px 时 .side 本就 display:none、.shell 为 block，这段 grid 不生效，不破坏原断点。 */
+.side-toggle{display:flex;align-items:center;gap:6px;width:100%;margin:0 0 8px;padding:6px 10px;border:1px solid var(--line);border-radius:9px;background:#f7f9ff;color:#2b4298;font-size:12.5px;font-weight:750;line-height:1.5;text-align:left;cursor:pointer}
+.side-toggle:hover{background:#e9eeff;border-color:#b5c3fa}
+.side-toggle-arrow{flex:none;font:800 13px/1 ui-monospace,monospace}
+body.side-collapsed .shell{grid-template-columns:44px minmax(0,1fr);gap:18px}
+body.side-collapsed .side{padding-right:0}
+body.side-collapsed .side>*:not(.side-toggle){display:none}
+body.side-collapsed .side-toggle{justify-content:center;padding-inline:0;font-size:0;gap:0}
+body.side-collapsed .side-toggle .side-toggle-arrow{font-size:14px}
+body.side-collapsed main{max-width:1180px}
 
 /* ===== 中文 × 公式混排（bank-math.js 输出） =====
  * .mth-inl 是一个普通行内盒：与中文同基线，KaTeX 只负责盒子内部。
@@ -112,7 +123,7 @@ dialog{width:min(620px,calc(100% - 24px));max-height:min(85vh,700px);border:1px 
 @media(max-width:560px){.lesson-jumps a{font-size:13px;padding-inline:8px}.detail-topic h3{font-size:17px}.detail-table th,.detail-table td{padding:5px 7px}.detail-index{padding-right:8px}}
 @media print{.lesson-jumps{display:none}}
 @media(max-width:1060px){.shell{grid-template-columns:204px minmax(0,1fr);gap:21px}.hero{padding:29px}.hero-art{right:2%}.side .little{margin-left:15px}.top{gap:13px}.topnav{gap:2px}.topnav a{padding-inline:8px}}
-@media(max-width:830px){.top{height:58px;padding-inline:15px}.topnav,.side{display:none}.search-open{margin-left:auto}.shell{display:block;padding:13px 14px 36px}.mobile{display:block;margin-bottom:13px}.mobile>label{font-size:13px;font-weight:750;margin-right:7px}.mobile select{max-width:calc(100% - 80px);font-size:14px}.mobile-tools{display:flex;gap:1px;flex-wrap:wrap;margin-top:5px}.mobile-tools a{padding:4px 8px}.hero{min-height:295px}.reading .panel{padding:18px}.side-progress{display:none}}
+@media(max-width:830px){.top{height:58px;padding-inline:15px}.topnav,.side{display:none}.search-open{margin-left:auto}.shell{display:block;padding:13px 14px 36px}.mobile{display:block;margin-bottom:13px}.mobile>label{font-size:13px;font-weight:750;margin-right:7px}.mobile select{max-width:calc(100% - 80px);font-size:14px}.mobile-tools{display:flex;gap:1px;flex-wrap:wrap;margin-top:5px}.mobile-tools a{padding:4px 8px}.hero{min-height:295px}.reading .panel{padding:18px}.side-progress{display:none}.side-toggle{display:none}}
 @media(max-width:560px){body{font-size:15px}.hero{padding:23px 18px;min-height:0}.hero-art{display:none}.hero-copy{width:100%}.hero h1{font-size:38px}.hero p{margin-bottom:16px}.stats{grid-template-columns:repeat(2,1fr);gap:8px;margin:11px 0 21px}.stat{padding:9px 12px}.stat strong{font-size:23px}.grid,.plan,.lab-layout{grid-template-columns:minmax(0,1fr)}.grid{gap:8px}.card{padding:11px 13px}.card h3{margin:4px 0 2px}.panel,.pagehead{padding:15px}.section-title{align-items:start;flex-direction:column;gap:2px}.section{margin:21px 0}.row-list a{align-items:start}.row-list small{white-space:normal}.reading .panel{padding:13px}.search-open kbd{display:none}.brand-sub{margin-left:5px}}
 @media print{body{background:white;color:black;font-size:11pt}.top,.mobile,.side,.skip,.actions,.lesson-nav,.notes-section,dialog,.foot,.tabs{display:none!important}.shell{display:block;margin:0;padding:0}.panel,.pagehead{border:1px solid #aaa;break-inside:avoid;background:white}.hero{background:white;color:black;padding:10px;min-height:0}.hero *{color:black!important}.hero-art{display:none}.q{break-inside:avoid}.exam-item{break-inside:avoid}.exam-item:has(details:not([open])){min-height:105px}}
 
@@ -352,11 +363,26 @@ dialog{width:min(620px,calc(100% - 24px));max-height:min(85vh,700px);border:1px 
 .bk-guide-box li{overflow-x:auto}
 .bk-card{margin:0}
 
-/* 专注页超详解读：空间足够时卡片固定在视口内，解析框内部滚动，题干始终留在上方 */
+/* 专注页超详解读：卡片高度锁定在视口可用高度，题干区固定在上方、超详解在下方独立框内滚动。
+   .bk-q-col 由 bankFitFocus 给出硬上限 max-height，内部按「标题行固定 → 考点/理由先压缩 → 完整题目保底可见」分配，
+   所以再长的解析也不会把题目顶出屏幕。列表页没有 .bk-q-col，布局完全不变。 */
+.bk-q-col{min-width:0}
 .bk-card.sol-scroll{display:flex;flex-direction:column;overflow:hidden}
-.bk-card.sol-scroll>*:not(.bk-sol-panel){flex:0 0 auto}
+.bk-card.sol-scroll>.bk-q-col{flex:0 0 auto;min-height:0;display:flex;flex-direction:column}
+.bk-card.sol-scroll>.bk-q-col>.bk-stem-head{flex:0 0 auto}
+.bk-card.sol-scroll>.bk-q-col>.bk-stem-ctx{flex:0 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#c3cff0 transparent}
+.bk-card.sol-scroll>.bk-q-col>.bk-prompt{flex:0 1 auto;min-height:56px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#c3cff0 transparent}
+.bk-card.sol-scroll>.bk-q-col>.bk-stem-ctx::-webkit-scrollbar,
+.bk-card.sol-scroll>.bk-q-col>.bk-prompt::-webkit-scrollbar{width:8px}
+.bk-card.sol-scroll>.bk-q-col>.bk-stem-ctx::-webkit-scrollbar-thumb,
+.bk-card.sol-scroll>.bk-q-col>.bk-prompt::-webkit-scrollbar-thumb{background:#c3cff0;border-radius:99px;border:2px solid transparent;background-clip:content-box}
+.bk-card.sol-scroll>.bk-actions{flex:0 0 auto}
+.bk-card.sol-scroll>.bk-hint-panel{flex:0 1 auto;min-height:0;max-height:160px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#c3cff0 transparent}
 .bk-sol-scroll{display:flex;flex-direction:column;gap:12px;min-height:0}
-.bk-card.sol-scroll>.bk-sol-panel{flex:1 1 auto;min-height:0;overflow:hidden}
+.bk-card.sol-scroll>.bk-sol-panel{flex:1 1 auto;min-height:200px;overflow:hidden;gap:8px;padding-top:8px;margin-top:10px}
+.bk-card.sol-scroll .bk-sol-scrollhint{font-size:11.5px;padding:3px 9px;line-height:1.5}
+.bk-card.sol-scroll .bk-sol-head{gap:6px}
+.bk-card.sol-scroll .bk-sol-progress{height:4px}
 .bk-card.sol-scroll>.bk-sol-panel>*{flex:0 0 auto}
 .bk-card.sol-scroll>.bk-sol-panel>.bk-sol-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#c3cff0 transparent;padding-right:8px}
 .bk-card.sol-scroll>.bk-sol-panel>.bk-sol-scroll::-webkit-scrollbar{width:10px}
@@ -373,6 +399,7 @@ dialog{width:min(620px,calc(100% - 24px));max-height:min(85vh,700px);border:1px 
 @media print{
  .bk-card.sol-scroll{display:block!important;max-height:none!important;overflow:visible!important}
 .bk-card.sol-scroll>.bk-sol-panel,.bk-card.sol-scroll>.bk-sol-panel>.bk-sol-scroll{overflow:visible!important}
+ .bk-card.sol-scroll .bk-stem-ctx,.bk-card.sol-scroll .bk-prompt{overflow:visible!important;max-height:none!important}
  .bk-mode-row,.bk-sol-progress{display:none}
 }
 
@@ -409,6 +436,18 @@ const all=chapters.flatMap(c=>c.lessons.map(l=>({...l,c})));
 const quiz=all.flatMap(l=>l.quiz.map(q=>({...q,l})));
 const byId=new Map(all.map(l=>[l.id,l])), qmap=new Map(quiz.map(q=>[q.id,q]));
 const key="matrix-study-v1"; let storage=true;
+const SIDE_COLLAPSE_KEY="ms_side_collapsed";
+function sideCollapsed(){try{return localStorage.getItem(SIDE_COLLAPSE_KEY)==="1"}catch{return false}}
+function setSideCollapsed(on){
+ document.body.classList.toggle("side-collapsed",on);
+ try{localStorage.setItem(SIDE_COLLAPSE_KEY,on?"1":"0")}catch{}
+ const b=$("#side-toggle");
+ if(b){const collapsed=on;
+  b.setAttribute("aria-expanded",String(!collapsed));
+  b.setAttribute("title",collapsed?"展开左侧课程目录":"收起左侧课程目录");
+  b.innerHTML=collapsed?'<span class="side-toggle-arrow" aria-hidden="true">⟩</span><span class="side-toggle-text">展开目录</span>':'<span class="side-toggle-arrow" aria-hidden="true">⟨</span><span class="side-toggle-text">收起目录</span>';
+ }
+}
 let state={done:{},tried:{},wrong:{},notes:{},last:"",bankMastered:{},bankRedo:{},bankFav:{},bankNotes:{}};
 try{const st=JSON.parse(localStorage.getItem(key));if(st&&typeof st==="object") for(const k of Object.keys(state)) if(st[k]!=null)state[k]=st[k];}catch{storage=false}
 function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{storage=false}}
@@ -500,9 +539,13 @@ function nav(view){const current=byId.get(view)?.c.n??(view.startsWith("chapter-
  const activeFor=id=>id==="bank"?view==="bank"||view.startsWith("pb-")||(view.startsWith("bank-")&&view!=="bank-key"&&view!=="bank-nonkey"):id==="bank-key"?view==="bank-key"||view==="bank-nonkey":id==="practice"?view.startsWith("practice"):id==="lab"?view.startsWith("lab"):view===id;
  const navTools=toolsList.map(([id,label])=>`<a href="#${id}" ${activeFor(id)?'aria-current="page"':""}>${label}</a>`).join("");
  $("#tools").innerHTML=navTools+"<a class=\"topnav-ext\" href=\"types.html\" title=\"按题型刷 PPT 例题\">按题型刷例题</a>";$("#mobile-tools").innerHTML=navTools+"<a class=\"topnav-ext\" href=\"types.html\" title=\"按题型刷 PPT 例题\">按题型刷例题</a>";
- $("#side").innerHTML=`<span class="sidelabel">课程目录</span><a href="#home" ${view==="home"?'aria-current="page"':""}><span class="snum">⌂</span>学习首页</a>${chapters.map(c=>`<a href="#${chap(c)}" ${current===c.n&&!byId.has(view)?'aria-current="page"':""}><span class="snum">${pad(c.n)}</span>${esc(c.title)}</a>${current===c.n?c.lessons.map(l=>`<a class="little" href="#${l.id}" ${view===l.id?'aria-current="page"':""}>${state.done[l.id]?"✓ ":""}${esc(l.title)}</a>`).join(""):""}`).join("")}<div class="side-progress" id="side-progress"></div>`;
+ function sideToggleHtml(){const on=sideCollapsed();return `<button type="button" class="side-toggle" id="side-toggle" aria-expanded="${String(!on)}" aria-controls="side" title="${on?"展开左侧课程目录":"收起左侧课程目录"}"><span class="side-toggle-arrow" aria-hidden="true">${on?"⟩":"⟨"}</span><span class="side-toggle-text">${on?"展开目录":"收起目录"}</span></button>`}
+ $("#side").innerHTML=`${sideToggleHtml()}<span class="sidelabel">课程目录</span><a href="#home" ${view==="home"?'aria-current="page"':""}><span class="snum">⌂</span>学习首页</a>${chapters.map(c=>`<a href="#${chap(c)}" ${current===c.n&&!byId.has(view)?'aria-current="page"':""}><span class="snum">${pad(c.n)}</span>${esc(c.title)}</a>${current===c.n?c.lessons.map(l=>`<a class="little" href="#${l.id}" ${view===l.id?'aria-current="page"':""}>${state.done[l.id]?"✓ ":""}${esc(l.title)}</a>`).join(""):""}`).join("")}<div class="side-progress" id="side-progress"></div>`;
+ setSideCollapsed(sideCollapsed());
  $("#mobile-nav").innerHTML=`<option value="home">学习首页</option><option value="bank">题型题库（主推 · ${bank.cards.length} 题）</option><option value="bank-key">⭐ 重点习题（${keyCardCount()} 题）</option>${chapters.map(c=>`<optgroup label="${esc(clabel(c))}"><option value="${chap(c)}">${esc(c.title)}</option>${c.lessons.map(l=>`<option value="${l.id}">　${esc(l.title)}</option>`).join("")}</optgroup>`).join("")}<option value="practice">刷题</option><option value="formula">公式速查</option><option value="lab">互动实验</option><option value="exam">模拟卷</option><option value="coverage">课件索引</option>`;
- $("#mobile-nav").value=(view==="bank-key"||view==="bank-nonkey")?"bank-key":(view.startsWith("bank")||view.startsWith("pb-"))?"bank":view.startsWith("practice")?"practice":view.startsWith("lab")?"lab":view; progress();
+ $("#mobile-nav").value=(view==="bank-key"||view==="bank-nonkey")?"bank-key":(view.startsWith("bank")||view.startsWith("pb-"))?"bank":view.startsWith("practice")?"practice":view.startsWith("lab")?"lab":view;
+ setSideCollapsed(sideCollapsed());
+ progress();
 }
 function progress(){const target=$("#side-progress");if(!target)return;target.innerHTML=`<div><strong>学习进度</strong><span>${doneCount()} / ${all.length} 节</span></div><progress aria-label="已学小节" max="${all.length}" value="${doneCount()}"></progress><small>已做 ${answered()} / ${quiz.length} 题 · 待复习 ${wrongCount()} 题</small>`;}
 const art=`<svg viewBox="0 0 400 300" aria-hidden="true"><g fill="none" stroke="#647bd4" opacity=".7"><path d="M25 151h348M198 280V20" stroke-dasharray="5 7"/><circle cx="197" cy="151" r="108"/><circle cx="197" cy="151" r="82"/><path d="m104 228 187-154M85 105l224 88"/></g><path d="m196 151 98-79 52 94-98 79Z" fill="#81efcd1d" stroke="#a2f1d9" stroke-width="2"/><path d="M196 151v-92m0 92-97 12" fill="none" stroke="#9aaeff" stroke-width="3"/><path d="m196 151 98-79m-98 79 52 94" fill="none" stroke="#aff0da" stroke-width="3"/><g fill="#b5f2e0"><circle cx="196" cy="151" r="5"/><circle cx="294" cy="72" r="4"/><circle cx="248" cy="245" r="4"/><circle cx="346" cy="166" r="3"/></g><text x="299" y="66" fill="#b5f2e0" font-size="16" font-family="monospace">Av₁</text><text x="253" y="263" fill="#b5f2e0" font-size="16" font-family="monospace">Av₂</text><path d="M39 40H28v47h11m32-47h11v47H71" fill="none" stroke="#a7b8ff" stroke-width="1.5"/><text x="42" y="60" fill="#d4ddff" font-size="14" font-family="monospace">a b</text><text x="42" y="79" fill="#d4ddff" font-size="14" font-family="monospace">c d</text></svg>`;
@@ -771,8 +814,9 @@ function bankCardHtml(c, focused=false){
    <div class="bk-math-block bk-step-body">${bankMathBlock(st.body)}</div>
    ${st.tip?`<div class="bk-step-tip">⚠ 易错点：${bankMathBlock(st.tip)}</div>`:""}
   </li>`).join("");
- return `<article class="${cls.join(" ")}" data-bk-card="${esc(c.id)}" data-bk-prio-type="${prio}" id="card-${esc(c.id)}">
-  <div class="bk-card-top">
+ /* 题干区在专注页拆成三段，供 bankFitFocus 在高度紧张时优先压缩 .bk-stem-ctx（一句话考点+重点理由），
+    保证标题与「完整题目」始终可见、超详解在下方独立框内滚动；列表页结构不变。 */
+ const stemHead=`  <div class="bk-card-top">
    <div class="bk-badges">
     ${prioBadge}
     <span class="bk-cat-badge">${esc(cat.short)}</span>
@@ -787,10 +831,13 @@ function bankCardHtml(c, focused=false){
     <button type="button" class="bk-mark-btn ${isF?"active-f":""}" data-bk-mark="fav" data-id="${esc(c.id)}" aria-pressed="${isF}">${isF?"★ 已收藏":"☆ 收藏"}</button>
    </div>
   </div>
-  <${focused?"h1":"h3"} class="bk-card-title">${focused?bankMath(c.title,"math"):`<a href="#${esc(c.id)}">${bankMath(c.title,"math")}</a>`}</${focused?"h1":"h3"}>
-  ${summaryHtml}
-  ${reasonHtml}
-  <div class="bk-prompt"><span class="bk-sec-label">完整题目</span><div class="bk-math-block bk-math-prompt">${bankMathBlock(c.prompt,"prompt")}</div></div>
+  <${focused?"h1":"h3"} class="bk-card-title">${focused?bankMath(c.title,"math"):`<a href="#${esc(c.id)}">${bankMath(c.title,"math")}</a>`}</${focused?"h1":"h3"}>`;
+ const stemPrompt=`  <div class="bk-prompt"><span class="bk-sec-label">完整题目</span><div class="bk-math-block bk-math-prompt">${bankMathBlock(c.prompt,"prompt")}</div></div>`;
+ const stemHtml=focused
+  ?`<div class="bk-q-col"><div class="bk-stem-head">${stemHead}</div><div class="bk-stem-ctx">${summaryHtml}${reasonHtml}</div>${stemPrompt}</div>`
+  :stemHead+summaryHtml+reasonHtml+stemPrompt;
+ return `<article class="${cls.join(" ")}" data-bk-card="${esc(c.id)}" data-bk-prio-type="${prio}" id="card-${esc(c.id)}">
+  ${stemHtml}
   <div class="bk-actions">
    <button type="button" class="button subtle" data-bk-toggle="hint" data-id="${esc(c.id)}" aria-expanded="${open.hint}" aria-controls="bk-hint-${esc(c.id)}">${open.hint?"收起审题与思路":"💡 审题与思路"}</button>
    <button type="button" class="button ${open.sol?"subtle":""}" data-bk-toggle="sol" data-id="${esc(c.id)}" aria-expanded="${open.sol}" aria-controls="bk-sol-${esc(c.id)}">${open.sol?"收起超详解":"📖 展开超详解"}</button>
@@ -804,7 +851,7 @@ function bankCardHtml(c, focused=false){
    ${pitfallHtml}
   </div>
   <div class="bk-sol-panel" id="bk-sol-${esc(c.id)}" ${open.sol?"":"hidden"}>
-   ${focused?`<p class="bk-sol-scrollhint">↕ 解析较长时在框内上下滑动，题目固定在卡片上方；也可以点「逐步揭晓」一步一步看。</p>`:""}
+   ${focused?`<p class="bk-sol-scrollhint">↕ 超详解在下方独立框内上下滑动；空间不够时上方「一句话考点 / 重点理由」会在框内滚动，完整题目始终留在最上方。</p>`:""}
    <div class="bk-sol-head">
     <div class="bk-sol-title"><strong>超详解（一步一步跟着算）</strong><span class="bk-sol-meta" aria-live="polite">${bankStepMetaText(c,stepLimit,allStepsShown)}</span></div>
     <div class="bk-step-ctrl">${bankStepCtrlHtml(c,open)}</div>
@@ -877,6 +924,11 @@ function bankUpdateList(){
 }
 
 /* ---------- 专注页长解析阅读框 ---------- */
+const BANK_SOL_MIN=240;    // 答案框（含标题条）希望达到的高度
+const BANK_SOL_FLOOR=200;  // 最低答案框高度，再挤就退回整页滚动
+const BANK_SOL_VH_MIN=560; // 视口高度低于此值时不启用卡内滚动（整页滚动更自然）
+const BANK_CARD_PAD=30;    // .bk-card 上下 padding 余量
+const BANK_STEM_SLACK=32;  // 题干块之间 margin 的余量
 function bankStickyTop(){
  const top=document.querySelector(".top");
  if(!top) return 0;
@@ -885,20 +937,44 @@ function bankStickyTop(){
 function bankFitFocus(){
  $$(".bk-focus-wrap .bk-card.is-focused",main).forEach(card=>{
   const wasScroll=card.classList.contains("sol-scroll");
+  const qcol=$(".bk-q-col",card), head=$(".bk-stem-head",card), ctx=$(".bk-stem-ctx",card),
+        prompt=$(".bk-prompt",card), actions=$(".bk-actions",card), hint=$(".bk-hint-panel",card),
+        sol=$(".bk-sol-panel",card);
   card.classList.remove("sol-scroll");
   card.style.maxHeight="";
-  const sol=$(".bk-sol-panel",card);
+  [qcol,ctx,prompt].forEach(el=>{if(el)el.style.maxHeight=""});
   if(!sol||sol.hidden||!card.classList.contains("sol-open")) return;
-  if(window.innerHeight<620) return;
+  if(window.innerHeight<BANK_SOL_VH_MIN) return;      // 太矮的视口：整页滚动更自然
   const avail=window.innerHeight-bankStickyTop()-18;
-  if(avail<320) return;
-  const natural=card.getBoundingClientRect().height;
-  if(natural<=avail+2) return;
-  const solH=sol.getBoundingClientRect().height;
-  const fixed=natural-solH;
-  if(avail-fixed<300) return; // 题干/重点理由占位太多时退回整页滚动，避免解析框被压扁
+  if(avail<BANK_SOL_FLOOR+120) return;
+  if(!qcol||!prompt) return;
+  // 无 max-height 约束时量自然高度
+  const headH=head?Math.ceil(head.getBoundingClientRect().height):0;
+  const ctxNat=ctx?Math.ceil(ctx.scrollHeight):0;
+  const promptNat=Math.ceil(prompt.scrollHeight);
+  const promptFloor=Math.min(104,promptNat);          // 「完整题目」至少露出的高度
+  const fixedH=Math.ceil(actions?actions.getBoundingClientRect().height:0)
+   +(hint&&!hint.hidden?Math.min(Math.ceil(hint.getBoundingClientRect().height),160):0)+BANK_CARD_PAD;
+  // 空间分配，优先级：徽标+标题 → 完整题目（整块可见） → 一句话考点/重点理由（至少 2 行可滚动） → 答案框
+  const ctxMin=ctxNat?Math.min(ctxNat,44):0;          // 考点/理由的最低可见高度（内部滚动）
+  const stemNeed=headH+promptNat+ctxMin+BANK_STEM_SLACK;
+  let solGive=Math.max(BANK_SOL_MIN,Math.round(avail*0.44));
+  let qAvail=avail-fixedH-solGive;
+  if(qAvail<stemNeed){                                // 完整题目 + 考点最低高度放不下：压答案框到底限
+   solGive=Math.max(BANK_SOL_FLOOR,avail-fixedH-stemNeed);
+   qAvail=avail-fixedH-solGive;
+  }
+  if(qAvail<headH+promptFloor+ctxMin+BANK_STEM_SLACK) return; // 塞不下：整页滚动，绝不裁掉题目
+  let promptGive=Math.min(promptNat,Math.max(promptFloor,qAvail-headH-ctxMin-BANK_STEM_SLACK));
+  const spare=qAvail-headH-promptGive-BANK_STEM_SLACK; // 富余由「考点/理由」和答案框对半分
+  let ctxGive=Math.min(ctxNat,Math.max(ctxMin,spare>0?Math.min(84,Math.round(spare*0.5)):0));
+  if(ctxGive<40&&ctxNat) ctxGive=Math.min(ctxNat,40);
+  const qGive=Math.min(avail-fixedH-BANK_SOL_FLOOR,headH+ctxGive+promptGive+BANK_STEM_SLACK);
   card.classList.add("sol-scroll");
   card.style.maxHeight=Math.floor(avail)+"px";
+  qcol.style.maxHeight=Math.floor(qGive)+"px";
+  if(ctx) ctx.style.maxHeight=(ctxNat>ctxGive)?Math.floor(ctxGive)+"px":"";
+  if(promptNat>promptGive) prompt.style.maxHeight=Math.floor(promptGive)+"px";
   if(!wasScroll){
    const r=card.getBoundingClientRect();
    const maxBottom=window.innerHeight-8;
@@ -2069,6 +2145,14 @@ results.addEventListener("click",e=>{if(e.target.closest("a"))dialog.close()});
 dialog.addEventListener("click",e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
 document.addEventListener("keydown",e=>{if(e.key==="/"&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!dialog.open&&!e.target.closest("input,textarea,select,[contenteditable]")){e.preventDefault();openSearch()}});
 $("#mobile-nav").addEventListener("change",e=>{location.hash=e.target.value});
+/* 侧栏收起/展开：#side-toggle 每次 nav() 重绘，用事件委托绑在 document 上 */
+document.addEventListener("click",e=>{
+ const b=e.target.closest("#side-toggle");
+ if(!b)return;
+ const on=!sideCollapsed();
+ setSideCollapsed(on);
+ if(typeof bankFitFocus==="function") requestAnimationFrame(()=>bankFitFocus());
+});
 main.addEventListener("click",e=>{
  const b=e.target.closest("button");if(!b)return;
  if(b.hasAttribute("data-step")||b.hasAttribute("data-hide-steps")){
